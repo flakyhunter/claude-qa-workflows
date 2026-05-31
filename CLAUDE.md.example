@@ -1,0 +1,103 @@
+# CLAUDE.md (Example Configuration)
+
+> Project conventions for Claude Code. Copy this to your project root and customize.
+
+## Language
+
+All responses, QA checklists, code review reports, and analysis — always in **your team's language**, unless the content is code, identifiers, file paths, or technical terms.
+
+## Project Structure
+
+Customize these paths for your codebase:
+
+| Layer | Path | Description |
+|-------|------|-------------|
+| `L0/` | App-level | Main app targets, coordinators, app delegates |
+| `L1/` | Features | Feature modules (cannot depend on each other) |
+| `L2/` | Shared | Shared libraries, services, UI components |
+
+## Jira Integration
+
+```yaml
+# Replace with your Jira instance
+jira_base_url: https://your-company.atlassian.net
+cloud_id: YOUR_CLOUD_ID
+project_key: PROJECT
+```
+
+## GitLab Integration
+
+```yaml
+# Replace with your GitLab project
+project_id: your-group/your-project
+default_branch: develop
+```
+
+## Terminology
+
+| When you say... | Claude does... |
+|-----------------|----------------|
+| "Validate/verify a fix" | Code review only — read diff, analyze logic |
+| "Run tests" | Execute tests via xcodebuild or your test runner |
+| "Test on device" | Use device automation tools |
+| "merge it" | Merge the MR (only explicit command triggers merge) |
+
+## MR / Commit Conventions
+
+- Commit messages must reference the Jira task ID (e.g. `PROJECT-XXXXX: fix login validation`)
+- Before creating an MR, check that CI pipeline is green
+- Never push without explicit user confirmation
+
+## Build Commands
+
+```bash
+# Bootstrap/setup command
+./bootstrap   # or: npm install, pod install, etc.
+
+# Run unit tests
+make unit-tests   # or: npm test, ./gradlew test, etc.
+
+# Simulator (iOS example)
+platform=iOS Simulator,name=iPhone 15 Pro,OS=17.2
+```
+
+## Common Mistakes to Avoid
+
+- Editing test expectations to make them pass instead of fixing actual code
+- Hard-coding environment-specific values in shared modules
+- Modifying production code when task is to fix tests only
+- Merging MR without explicit user confirmation
+- Running tests that block user's IDE
+
+## Skills
+
+List your available skills here:
+
+- `/validate-fix` — validate a developer's bug fix MR
+- `/dev-fix` — fix a QA-found bug in developer's branch
+- `/qa-checklist` — generate QA checklist from branch diff
+- `/regression-check` — mandatory regression analysis
+- `/code-review` — structured code review
+
+## Test Conventions
+
+Customize for your testing framework:
+
+```swift
+// iOS example: accessibility identifiers
+// Always use: .identifier("myButton")
+// Never use: .accessibilityIdentifier("myButton")
+```
+
+## API Patterns
+
+Document your API conventions:
+
+```swift
+// Example: Request protocol
+struct MyRequest: ApiRequest {
+    typealias ResponseType = MyResponse
+    let method: HTTPMethod = .get
+    let endpoint = "users"
+}
+```
